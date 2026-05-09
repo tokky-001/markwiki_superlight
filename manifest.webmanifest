@@ -1,0 +1,9 @@
+{
+  "name": "Swift Markdown",
+  "short_name": "SwiftMarkdown",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#1769aa",
+  "icons": []
+}

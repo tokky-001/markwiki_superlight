@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Swift Markdown</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <strong>Swift Markdown</strong>
+        <span id="status" aria-live="polite">ready</span>
+      </div>
+      <form id="searchForm" class="search" role="search">
+        <input id="searchInput" type="search" placeholder="Search pages and current doc" autocomplete="off">
+        <span id="searchCount">0</span>
+      </form>
+      <nav class="actions" aria-label="Markdown actions">
+        <button id="editToggle" type="button" title="Toggle editor">Edit</button>
+        <button id="chatToggle" type="button" title="Toggle AI chat">AI</button>
+        <button id="commandButton" type="button" title="Open command palette">Command</button>
+        <button id="settingsButton" type="button" title="Open settings">Settings</button>
+        <button id="workspaceButton" type="button" title="Open workspace folder">Workspace</button>
+        <button id="gitButton" type="button" title="Git helper">Git</button>
+        <button id="themeButton" type="button" title="Switch theme">Theme</button>
+        <label class="icon-button" title="Open Markdown file">
+          <input id="fileInput" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain">
+          Open
+        </label>
+        <button id="saveButton" type="button" title="Save Markdown">Save</button>
+        <button id="newPageButton" type="button" title="Create new page">New</button>
+        <button id="templateButton" type="button" title="Create from template">Template</button>
+        <button id="sampleButton" type="button" title="Load sample Markdown">Sample</button>
+        <button id="indexButton" type="button" title="Scan Markdown files">Index</button>
+        <button id="copyButton" type="button" title="Copy rendered HTML">Copy HTML</button>
+        <button id="printButton" type="button" title="Print preview">Print</button>
+      </nav>
+    </header>
+
+    <main class="workspace">
+      <aside class="wiki-pane" aria-label="Wiki navigation">
+        <section class="nav-section">
+          <div class="nav-heading">Pages</div>
+          <div id="pageTree" class="nav-list muted">No index yet</div>
+        </section>
+        <section class="nav-section">
+          <div class="nav-heading">Tree</div>
+          <div id="fileTree" class="nav-list muted">No index yet</div>
+        </section>
+        <section class="nav-section">
+          <div class="nav-heading">Tags</div>
+          <div id="tagList" class="nav-list muted">No tags</div>
+        </section>
+        <section class="nav-section">
+          <div class="nav-heading">Search</div>
+          <div id="searchResults" class="nav-list muted">No query</div>
+        </section>
+        <section class="nav-section">
+          <div class="nav-heading">Outline</div>
+          <div id="outlineList" class="nav-list muted">No headings</div>
+        </section>
+        <section class="nav-section">
+          <div class="nav-heading">Backlinks</div>
+          <div id="backlinkList" class="nav-list muted">No backlinks</div>
+        </section>
+        <section class="nav-section">
+          <div class="nav-heading">Recent / Pins</div>
+          <div id="recentList" class="nav-list muted">No recent pages</div>
+        </section>
+        <section class="nav-section">
+          <div class="nav-heading">Links</div>
+          <div id="linkList" class="nav-list muted">No links</div>
+        </section>
+        <section class="nav-section">
+          <div class="nav-heading">Assets</div>
+          <div id="assetList" class="nav-list muted">No assets</div>
+        </section>
+      </aside>
+      <div class="resize-handle handle-wiki" data-resize="wiki" role="separator" aria-label="Resize wiki navigation" tabindex="0"></div>
+      <section class="editor-pane" aria-label="Markdown editor">
+        <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+      </section>
+      <div class="resize-handle handle-editor" data-resize="editor" role="separator" aria-label="Resize editor" tabindex="0"></div>
+      <section class="preview-pane" aria-label="Rendered preview">
+        <article id="preview" class="markdown-body"></article>
+      </section>
+      <div class="resize-handle handle-chat" data-resize="chat" role="separator" aria-label="Resize AI chat" tabindex="0"></div>
+      <aside class="chat-pane" aria-label="AI chat">
+        <div class="chat-header">
+          <strong>AI Chat</strong>
+          <span>Current page context</span>
+          <div class="chat-tools" aria-label="AI selection actions">
+            <button type="button" data-ai-action="summarize">Summarize</button>
+            <button type="button" data-ai-action="rewrite">Rewrite</button>
+            <button type="button" data-ai-action="mermaid">Mermaid</button>
+            <button type="button" data-ai-action="table">Table</button>
+          </div>
+        </div>
+        <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+        <form id="chatForm" class="chat-form">
+          <textarea id="chatInput" rows="3" placeholder="Ask about this page"></textarea>
+          <button id="chatSend" type="submit">Send</button>
+        </form>
+      </aside>
+    </main>
+
+    <div id="commandPalette" class="command-palette" hidden>
+      <div class="command-panel" role="dialog" aria-modal="true" aria-label="Command palette">
+        <input id="commandInput" type="search" placeholder="Type a command or page name" autocomplete="off">
+        <div id="commandResults" class="command-results"></div>
+      </div>
+    </div>
+
+    <div id="utilityPanel" class="utility-panel" hidden>
+      <div class="utility-dialog" role="dialog" aria-modal="true" aria-label="Utilities">
+        <div class="utility-header">
+          <strong id="utilityTitle">Utilities</strong>
+          <button id="utilityClose" type="button">Close</button>
+        </div>
+        <div id="utilityBody" class="utility-body"></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
