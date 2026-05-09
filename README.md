@@ -6,7 +6,7 @@
 ![Swift Markdown Banner](https://img.shields.io/badge/Markdown-Editor%20%26%20Viewer-blue?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Size](https://img.shields.io/badge/Size-%3C100KB-brightgreen)
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-%23FFDD00.svg?&style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](buymeacoffee.com/yuruhacklab)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-%23FFDD00.svg?&style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/yuruhacklab)
 
 ## 📋 特徴
 
@@ -169,9 +169,9 @@ Swift Markdown は無料でオープンソースですが、開発とメンテ�
 
 ### 💝 Buy Me a Coffee
 
-継続的な開発を支援するために、[Buy Me a Coffee](https://www.buymeacoffee.com/yourusername) から寄付をお願いします。
+継続的な開発を支援するために、[Buy Me a Coffee](https://buymeacoffee.com/yuruhacklab) から寄付をお願いします。
 
-<a href="https://www.buymeacoffee.com/yourusername" target="_blank">
+<a href="https://buymeacoffee.com/yuruhacklab" target="_blank">
   <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" >
 </a>
 
